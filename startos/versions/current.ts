@@ -1,36 +1,21 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.3.0-rc.3:0',
+  version: '0.3.0-rc.3:1',
   releaseNotes: {
-    en_US: `Updates DeepSeek Harness to 0.3.0-rc.3. This version requires StartOS 0.4.3 or later.
-
-- A Session panel showing changes, subagents, and background jobs
-- Read and unread status for conversations
+    en_US: `Use StartOS shared volumes as workspaces. Copy a folder path from the Shared Workspace Paths action. Use local folders or attached drives for built-in file editing; those tools cannot create or edit files on CIFS shares.
 
 [Full upstream release notes](https://github.com/deepseek-ai/deepseek-harness/releases)`,
-    es_ES: `Actualiza DeepSeek Harness a 0.3.0-rc.3. Esta versión requiere StartOS 0.4.3 o posterior.
-
-- Un panel de sesión que muestra los cambios, los subagentes y las tareas en segundo plano
-- Estado de leído y no leído en las conversaciones
+    es_ES: `Usa volúmenes compartidos de StartOS como espacios de trabajo. Copia la ruta de la carpeta con la acción Rutas de espacios de trabajo compartidos. Usa carpetas locales o unidades conectadas para editar con las herramientas integradas, que no pueden crear ni editar archivos en recursos CIFS.
 
 [Notas de la versión completas del proyecto original](https://github.com/deepseek-ai/deepseek-harness/releases)`,
-    de_DE: `Aktualisiert DeepSeek Harness auf 0.3.0-rc.3. Diese Version erfordert StartOS 0.4.3 oder neuer.
-
-- Ein Sitzungsbereich mit Änderungen, Subagenten und Hintergrundaufgaben
-- Gelesen- und Ungelesen-Status für Unterhaltungen
+    de_DE: `Verwende gemeinsame StartOS-Volumes als Arbeitsbereiche. Kopiere den Ordnerpfad über die Aktion Pfade freigegebener Arbeitsbereiche. Verwende lokale Ordner oder angeschlossene Laufwerke für die Dateibearbeitung mit den integrierten Werkzeugen: Auf CIFS-Freigaben können sie keine Dateien erstellen oder bearbeiten.
 
 [Vollständige Versionshinweise des Upstream-Projekts](https://github.com/deepseek-ai/deepseek-harness/releases)`,
-    pl_PL: `Aktualizuje DeepSeek Harness do 0.3.0-rc.3. Ta wersja wymaga StartOS 0.4.3 lub nowszego.
-
-- Panel sesji pokazujący zmiany, subagentów i zadania w tle
-- Oznaczanie rozmów jako przeczytane lub nieprzeczytane
+    pl_PL: `Używaj współdzielonych woluminów StartOS jako przestrzeni roboczych. Skopiuj ścieżkę folderu za pomocą akcji Ścieżki współdzielonych przestrzeni roboczych. Do edycji we wbudowanych narzędziach używaj lokalnych folderów lub podłączonych dysków: te narzędzia nie mogą tworzyć ani edytować plików w udziałach CIFS.
 
 [Pełne informacje o wydaniach projektu źródłowego](https://github.com/deepseek-ai/deepseek-harness/releases)`,
-    fr_FR: `Met à jour DeepSeek Harness vers 0.3.0-rc.3. Cette version nécessite StartOS 0.4.3 ou une version ultérieure.
-
-- Un panneau de session affichant les modifications, les sous-agents et les tâches en arrière-plan
-- Un statut lu ou non lu pour les conversations
+    fr_FR: `Utilisez les volumes partagés StartOS comme espaces de travail. Copiez le chemin du dossier via l’action Chemins des espaces de travail partagés. Utilisez un dossier local ou un disque connecté pour modifier des fichiers avec les outils intégrés : ils ne peuvent pas créer ni modifier de fichiers sur les partages CIFS.
 
 [Notes de version complètes du projet d’origine](https://github.com/deepseek-ai/deepseek-harness/releases)`,
   },

@@ -6,6 +6,9 @@ const dict = {
   'Web Interface': 1,
   'The web interface is not responding yet': 2,
   'The web interface is ready': 3,
+  'Shared Volumes': 4,
+  'The following shared volumes could not be mounted: ${volumes}': 5,
+  'All granted shared volumes mounted successfully.': 6,
   // interfaces.ts
   'The DeepSeek Harness agent — chat, workspace files, and its shell': 10,
   // actions/setPassword.ts
@@ -33,6 +36,10 @@ const dict = {
   'DeepSeek Harness no longer uses a model server on this server.': 40,
   'Model Servers Connected': 41,
   "DeepSeek Harness restarts to apply this. Then pick a model under ${providers} in the model picker. Run this again after you change a server's model.": 42,
+  'Shared Workspace Paths': 43,
+  'Find the folder path for each granted shared volume.': 44,
+  'Copy a path into the DeepSeek Harness folder picker.': 45,
+  'No shared volumes are granted to DeepSeek Harness.': 46,
 } as const
 
 /**

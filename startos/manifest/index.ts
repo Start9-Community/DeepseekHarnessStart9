@@ -12,6 +12,7 @@ export const manifest = setupManifest({
     'https://www.paypal.com/paypalme/pfont?locale.x=ca_ES&email=paufont%40gmail.com',
   description: { short, long },
   volumes: ['main', 'startos'],
+  sharedVolumes: true,
   images: {
     main: {
       source: {

@@ -18,8 +18,8 @@ server can access the agent while it is running without the web interface passwo
 - **The DeepSeek Harness web interface**, where you chat with the agent and watch it work.
 - **A password on the addresses StartOS publishes.** Your browser asks for it when you open one of
   those addresses.
-- **A workspace on your server** at `/data/projects` — every project folder you create, plus the files
-  the agent writes, kept on your own disk and included in your backups.
+- **A workspace on your server** at `/data/projects`. Local projects and their files are included
+  in the service backup.
 - **Your chat history**, also kept on the server and backed up.
 - **Your choice of model.** DeepSeek or another provider such as OpenAI or Anthropic, set up in the
   app's **Settings → Models**. Or a model you run yourself on this server with **Strata**,
@@ -42,12 +42,27 @@ Model requests go from your server straight to the provider you chose. Nothing s
 
 ### Web interface
 
-Each conversation works in a workspace folder you choose. The folder picker opens on
-`/data/projects` on your server — that is where your project folders live, and what your StartOS
-backup captures. Keep your work there, in a folder you create with **New folder**; anything the agent
-writes elsewhere in the container is lost when the service is rebuilt.
+Each conversation works in a workspace folder you choose. The folder picker opens on `/data/projects`.
+Use **New folder** there for a local project. Keep work in `/data/projects` or a granted shared volume;
+files written elsewhere may be lost when the service is rebuilt. Conversations are saved separately.
 
-Conversations are saved too, so you can leave one and come back to it.
+### Using shared volumes as workspaces
+
+Grant a shared volume to use a folder you keep outside the default workspace:
+
+1. In StartOS, go to **DeepSeek Harness → Shared Volumes**. Choose **Read** or **Read/write** for the volume and wait for the service to restart.
+2. Run **Shared Workspace Paths** and copy the path beside the volume's name.
+3. Open the **Web Interface** and paste the path into the folder picker.
+
+**Selecting a workspace does not isolate the agent.** Its shell can reach every granted folder and all of this service's data. **Read/write** lets the agent change or delete files. Grant only the folders you need, using **Read** where possible. File contents used in conversations may go to the configured model provider.
+
+If a volume is offline, check **Shared Volumes** in the service's health checks. When StartOS detects that the volume is available again, the service restarts and retries the mount. If it still shows as unavailable after the source returns, restart the service to retry.
+
+Renaming a volume does not change its workspace path. Removing access makes the storage unavailable to the workspace until you grant the same volume again. A different volume with the same name has its own path.
+
+**CIFS network shares:** DeepSeek Harness's built-in file tools cannot create or edit files on these shares, even with **Read/write**. Use a local folder or attached drive if you need the built-in tools to write files.
+
+The service backup saves local workspaces and conversations, not shared volume contents. Back up the shared volume separately. To use a restored copy, grant it to the service and select its new workspace path.
 
 ### Using a local model
 
@@ -85,6 +100,7 @@ addresses can't be reached from inside DeepSeek Harness, so you get a "could not
 - **Connect Model Servers** — adds the models of Strata, llama.cpp, vLLM, or Ollama on this server to
   the model menu, or removes them when you untick a server. Run it again after changing a server's
   model.
+- **Shared Workspace Paths** — shows the copyable path for each granted shared volume.
 
 Other model providers and their keys are managed in the app, under **Settings → Models**. The
 providers named "(StartOS)" belong to **Connect Model Servers**: changes you make to them in the app
