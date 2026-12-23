@@ -12,7 +12,7 @@
 DeepSeek Harness is DeepSeek's own coding agent: a chat interface over a model that can read, write and execute code in a workspace directory. This package runs its browser interface (`dsh web`, from the `@deepseek-ai/dsh` npm package) as a StartOS service, with the workspace and the conversation history on the server's own volume. Upstream's own sign-in expects a token link or an already signed-in device, so the package puts the interface behind the OS reverse proxy's basic-auth gate and signs the browser in to `dsh` behind it. That also makes the in-app **Settings → Models** page usable, which is where any model provider is added: DeepSeek, a catalog provider such as OpenAI or Anthropic, or any self-hosted OpenAI-compatible server. Model servers packaged for StartOS on the same box (Strata, llama.cpp, vLLM, Ollama) are wired in by the **Connect Model Servers** action instead, with no address or key to type, and become optional dependencies while connected.
 
 - **Upstream repo:** <https://github.com/deepseek-ai/deepseek-harness>
-- **Wrapper repo:** <https://github.com/Start9-Community/DeepseekHarnessStart9>
+- **Wrapper repo:** <https://github.com/Start9-Community/deepseek-harness-startos>
 
 ---
 
