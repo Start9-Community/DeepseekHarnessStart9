@@ -5,7 +5,7 @@ export const manifest = setupManifest({
   id: 'deepseek-harness',
   title: 'DeepSeek Harness',
   license: 'MIT',
-  packageRepo: 'https://github.com/Start9-Community/DeepseekHarnessStart9',
+  packageRepo: 'https://github.com/Start9-Community/deepseek-harness-startos',
   upstreamRepo: 'https://github.com/deepseek-ai/deepseek-harness',
   marketingUrl: 'https://paufont.cat',
   donationUrl:
