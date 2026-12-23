@@ -13,7 +13,7 @@ RUN apt-get -o APT::Sandbox::User=root update \
 # --engine-strict does the same for a cached base image whose Node is older than
 # dsh supports, which npm otherwise only warns about.
 RUN set -eux; \
-    npm install -g --engine-strict @deepseek-ai/dsh@0.3.0-rc.3; \
+    npm install -g --engine-strict @deepseek-ai/dsh@0.3.0-rc.5; \
     cd "$(npm root -g)/@deepseek-ai/dsh/node_modules"; \
     node --input-type=module -e "await import('@deepseek-ai/node-addon-system/landlock-run'); await import('@deepseek-ai/node-addon-system/flock')"; \
     node -e "require('sharp')"; \
